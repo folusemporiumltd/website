@@ -14,16 +14,16 @@ import AdminFormLoading from '@/components/admin-form-loading'
 import FolusVA from '@/components/folus-va'
 
 const site=process.env.NEXT_PUBLIC_SITE_URL || 'https://food.folusemporium.com'
-const seoTitle="Folus Emporium | Nature's Goodness, Purely Yours"
+const seoTitle="Folus Emporium Food | Nature's Goodness, Purely Yours"
 const seoDescription='A growing Nigerian food and lifestyle business focused on making quality food products more convenient, dependable and accessible to households and businesses.'
 
 export const metadata:Metadata={
   metadataBase:new URL(site),
-  title:{default:seoTitle,template:'%s | Folus Emporium'},
+  title:{default:seoTitle,template:'%s | Folus Emporium Food'},
   description:seoDescription,
-  keywords:['Folus Emporium','Nigerian food products','plantain flour','poundo yam flour','beans powder','food processing Nigeria','pantry essentials'],
+  keywords:['Folus Emporium Food','Nigerian food products','plantain flour','poundo yam flour','beans powder','food processing Nigeria','pantry essentials'],
   alternates:{canonical:'/'},
-  openGraph:{type:'website',url:site,siteName:'Folus Emporium',title:seoTitle,description:seoDescription,images:['/folus-emporium-circular-logo.png']},
+  openGraph:{type:'website',url:site,siteName:'Folus Emporium Food',title:seoTitle,description:seoDescription,images:['/folus-emporium-circular-logo.png']},
   twitter:{card:'summary_large_image',title:seoTitle,description:seoDescription,images:['/folus-emporium-circular-logo.png']},
   robots:{index:true,follow:true},
   icons:{icon:[{url:'/icon.png',type:'image/png'}],shortcut:[{url:'/icon.png',type:'image/png'}],apple:[{url:'/apple-icon.png',type:'image/png'}]}
