@@ -14,28 +14,28 @@ const topics:Topic[]=[
 {q:'How do I place an order?',a:<><ol><li>Open <Link href="/shop">Shop</Link>.</li><li>Search or browse by category.</li><li>Open a product and select the required package size and quantity.</li><li>Add it to your cart.</li><li>Review your cart and proceed to checkout.</li><li>Sign in or register, confirm delivery details and choose a payment method.</li></ol></>},
 {q:'Can I continue shopping after adding items to my cart?',a:<>Yes. Your cart remains available while you continue browsing the store.</>}]},
 {id:'payments',title:'Payments',description:'Understand Paystack online payment and Pay After Delivery.',icon:'💳',questions:[
-{q:'What payment methods are available?',a:<>Folus Emporium supports secure online payment through Paystack and may offer Pay After Delivery for eligible orders.</>},
+{q:'What payment methods are available?',a:<>Folus Emporium Food supports secure online payment through Paystack and may offer Pay After Delivery for eligible orders.</>},
 {q:'What should I do if Paystack payment is interrupted?',a:<>Check <Link href="/account">My Account</Link> first to confirm the order and payment status before creating another order. If the issue remains, contact support.</>}]},
 {id:'tracking',title:'Order Tracking',description:'Follow your order from Pending to Processing, Shipped and Delivered.',icon:'📦',questions:[
 {q:'How do I track my order?',a:<>Sign in, open <Link href="/account">My Account</Link>, locate the order and review its status, payment status, items, total, delivery information and dates.</>},
 {q:'What do the order statuses mean?',a:<><strong>Pending</strong> means received, <strong>Processing</strong> means being prepared, <strong>Shipped</strong> means dispatched, and <strong>Delivered</strong> means fulfilled. Cancelled orders are shown separately.</>}]},
 {id:'delivery',title:'Delivery & Fulfilment',description:'Learn about delivery details, shipping progress and fulfilment.',icon:'🚚',questions:[
 {q:'How is delivery handled?',a:<>Delivery availability and charges depend on the information selected during checkout. Keep your phone number and delivery address accurate.</>},
-{q:'What should I provide when asking about a delivery?',a:<>Provide your order reference so the Folus Emporium team can locate the order quickly.</>}]},
+{q:'What should I provide when asking about a delivery?',a:<>Provide your order reference so the Folus Emporium Food team can locate the order quickly.</>}]},
 {id:'wishlist',title:'Wishlist',description:'Save products you like and return to them later.',icon:'♡',questions:[
 {q:'How do I save a product to my wishlist?',a:<>Select the heart icon on a product. You can later open <Link href="/wishlist">Wishlist</Link> from the header to review saved products.</>},
 {q:'Can I remove an item from my wishlist?',a:<>Yes. You can remove saved products at any time.</>}]},
 {id:'coupons',title:'Coupons & Discounts',description:'Use valid coupon codes and understand discount conditions.',icon:'🏷️',questions:[
-{q:'How do I use a coupon?',a:<>Enter a valid Folus Emporium coupon code during checkout before payment. If accepted, the discount will appear in your order total.</>},
+{q:'How do I use a coupon?',a:<>Enter a valid Folus Emporium Food coupon code during checkout before payment. If accepted, the discount will appear in your order total.</>},
 {q:'Why might a coupon not work?',a:<>A coupon may be inactive, expired, over its usage limit, or subject to campaign conditions.</>}]},
 {id:'returns',title:'Returns & Refunds',description:'Find guidance for returns, refunds and order issues.',icon:'↩️',questions:[
-{q:'How do I request a return or refund?',a:<>Review the <Link href="/return-policy">Return Policy</Link>, then contact Folus Emporium with your order reference, product details and a clear description of the issue.</>},
+{q:'How do I request a return or refund?',a:<>Review the <Link href="/return-policy">Return Policy</Link>, then contact Folus Emporium Food with your order reference, product details and a clear description of the issue.</>},
 {q:'Where can I see a refund status?',a:<>Your order information in My Account may show the payment status as refunded after a refund has been processed.</>}]},
 {id:'newsletter',title:'Newsletter',description:'Manage product updates, offers and email preferences.',icon:'✉️',questions:[
 {q:'How do I subscribe?',a:<>Use the newsletter form in the website footer or opt in during registration.</>},
 {q:'How do I change my newsletter preference?',a:<>Registered customers can update their preference from <Link href="/account">My Account</Link>.</>}]},
-{id:'support',title:'Contact Support',description:'Reach Folus Emporium when you need personal assistance.',icon:'🎧',questions:[
-{q:'How can I contact Folus Emporium?',a:<div className="help-contact"><a className="btn btn-outline" href="https://wa.me/2349168157255">WhatsApp Support</a><a className="btn btn-outline" href="mailto:folusemporium@gmail.com">Email Support</a><Link className="btn btn-outline" href="/contact">Contact page</Link></div>},
+{id:'support',title:'Contact Support',description:'Reach Folus Emporium Food when you need personal assistance.',icon:'🎧',questions:[
+{q:'How can I contact Folus Emporium Food?',a:<div className="help-contact"><a className="btn btn-outline" href="https://wa.me/2349168157255">WhatsApp Support</a><a className="btn btn-outline" href="mailto:folusemporium@gmail.com">Email Support</a><Link className="btn btn-outline" href="/contact">Contact page</Link></div>},
 {q:'What should I include for an order-related enquiry?',a:<>Include your order reference and a brief explanation of the issue so the support team can assist faster.</>}]}
 ]
 
