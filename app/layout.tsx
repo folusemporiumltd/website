@@ -13,7 +13,7 @@ import StorefrontFooter from '@/components/storefront-footer'
 import AdminFormLoading from '@/components/admin-form-loading'
 import FolusVA from '@/components/folus-va'
 
-const site='https://website-smoky-kappa-22.vercel.app'
+const site='https://store.folusemporium.com'
 const seoTitle="Folus Emporium | Nature's Goodness, Purely Yours"
 const seoDescription='A growing Nigerian food and lifestyle business focused on making quality food products more convenient, dependable and accessible to households and businesses.'
 
