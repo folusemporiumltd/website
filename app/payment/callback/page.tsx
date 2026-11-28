@@ -37,7 +37,7 @@ function PaymentCallbackContent() {
     <main>
       <section className="section">
         <div className="container empty">
-          <div className="eyebrow">Folus Emporium</div>
+          <div className="eyebrow">Folus Emporium Food</div>
           <h1>{status === 'checking' ? 'Confirming payment' : status === 'success' ? 'Payment successful' : 'Payment confirmation needed'}</h1>
           <p>{message}</p>
           {status === 'success' ? <Link className="btn btn-primary" href="/shop">Continue shopping</Link> : status === 'failed' ? <><Link className="btn btn-primary" href="/cart">Return to cart</Link> <Link className="btn" href="/shop">Shop</Link></> : <p className="muted">Please wait while we securely verify your transaction.</p>}
@@ -53,7 +53,7 @@ export default function PaymentCallbackPage() {
       <main>
         <section className="section">
           <div className="container empty">
-            <div className="eyebrow">Folus Emporium</div>
+            <div className="eyebrow">Folus Emporium Food</div>
             <h1>Confirming payment</h1>
             <p>Please wait while we securely verify your transaction.</p>
           </div>
