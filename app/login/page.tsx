@@ -13,7 +13,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <section className="section">
         <div className="container" style={{ maxWidth: 680 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 28 }}>
-            <img src="/folus-emporium-circular-logo.png" alt="Folus Emporium logo" style={{ width: 58, height: 58, objectFit: 'contain' }} />
+            <img src="/folus-emporium-circular-logo.png" alt="Folus Emporium Food logo" style={{ width: 58, height: 58, objectFit: 'contain' }} />
             <div><strong style={{ color: 'var(--burgundy)', fontSize: 18 }}>FOLUS EMPORIUM</strong><div className="muted">Nature’s Goodness, Purely Yours.</div></div>
           </div>
 
@@ -21,10 +21,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <h1>{mode === 'signup' ? 'Create your account' : 'Welcome back'}</h1>
           <p>
             {mode === 'signup'
-              ? 'Create your Folus Emporium account. We will send a confirmation email before you can sign in and continue to checkout.'
+              ? 'Create your Folus Emporium Food account. We will send a confirmation email before you can sign in and continue to checkout.'
               : isCheckout
                 ? 'Sign in to continue from your cart to the secure Paystack payment step.'
-                : 'Sign in to access your Folus Emporium account.'}
+                : 'Sign in to access your Folus Emporium Food account.'}
           </p>
 
           {params.error && <p role="alert" style={{ color: 'var(--burgundy)' }}>{params.error}</p>}
@@ -49,7 +49,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
               <input id="password" name="password" type="password" autoComplete="new-password" minLength={6} required />
               <label htmlFor="newsletter_consent" style={{display:'flex',alignItems:'flex-start',gap:10,fontWeight:500,margin:'18px 0'}}>
                 <input id="newsletter_consent" name="newsletter_consent" type="checkbox" style={{width:18,height:18,marginTop:3,flex:'0 0 auto'}} />
-                <span>I would like to receive Folus Emporium offers, new product updates and newsletters by email. I can unsubscribe at any time.</span>
+                <span>I would like to receive Folus Emporium Food offers, new product updates and newsletters by email. I can unsubscribe at any time.</span>
               </label>
               <input type="hidden" name="next" value={next} />
               <button className="btn btn-primary auth-action-btn" formAction={signup}>Create account</button>
@@ -70,7 +70,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             {mode === 'signup' ? (
               <>Already have an account? <Link className="auth-switch-btn" href={`/login?next=${encodeURIComponent(next)}&mode=signin`}>Sign in</Link></>
             ) : (
-              <>New to Folus Emporium? <Link className="auth-switch-btn" href={`/login?next=${encodeURIComponent(next)}&mode=signup`}>Create an account</Link></>
+              <>New to Folus Emporium Food? <Link className="auth-switch-btn" href={`/login?next=${encodeURIComponent(next)}&mode=signup`}>Create an account</Link></>
             )}
           </p>
         </div>
