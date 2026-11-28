@@ -110,8 +110,8 @@ export default function ResetPasswordPage() {
       <section className="section">
         <div className="container" style={{ maxWidth: 680 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 28 }}>
-            <img src="/folus-emporium-circular-logo.png" alt="Folus Emporium Food logo" style={{ width: 58, height: 58, objectFit: 'contain' }} />
-            <div><strong style={{ color: 'var(--burgundy)', fontSize: 18 }}>FOLUS EMPORIUM</strong><div className="muted">Nature’s Goodness, Purely Yours.</div></div>
+            <img src="/folus-emporium-circular-logo.png" alt="Folus Emporium Food Food logo" style={{ width: 58, height: 58, objectFit: 'contain' }} />
+            <div><strong style={{ color: 'var(--burgundy)', fontSize: 18 }}>FOLUS EMPORIUM FOOD</strong><div className="muted">Nature’s Goodness, Purely Yours.</div></div>
           </div>
 
           <div className="eyebrow">{isUpdate ? 'Account security' : 'Password reset'}</div>
