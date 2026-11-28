@@ -6,7 +6,7 @@ import { useCart } from './cart-provider'
 
 type Message = { role: 'user' | 'assistant'; content: string }
 type Product = { id: string; name: string; slug: string; image_url?: string | null; variants: Array<{ id: string; size: string; price: number; stock: number }> }
-const welcome = 'Hello! I’m Folus VA. Ask me about Folus Emporium, our products, prices and availability, or tell me what you would like to order.'
+const welcome = 'Hello! I’m Folus VA. Ask me about Folus Emporium Food, our products, prices and availability, or tell me what you would like to order.'
 
 export default function FolusVA() {
   const { items, addItem } = useCart()
