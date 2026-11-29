@@ -4,8 +4,9 @@ import { fetchZohoCrmSnapshot } from '@/lib/zoho-crm'
 import { fetchGmailSnapshot } from '@/lib/google-gmail'
 import { fetchGoogleCalendarSnapshot } from '@/lib/google-calendar'
 import { fetchGoogleDriveSnapshot } from '@/lib/google-drive'
+import { SITE_KEY } from '@/lib/site'
 
-const AGENT_INSTRUCTIONS = `You are Folus VA, the Virtual Assistant - Business Administration for Folus Emporium Ltd.
+const AGENT_INSTRUCTIONS = `You are Folus VA, the Virtual Assistant - Business Administration for Folus Emporium Food. This assistant serves ONLY food.folusemporium.com. Use only Folus Emporium Food website pages, Food catalogue, Food orders, Food customers, Food inventory, Food analytics and integrations stored in the Food Supabase project. Never use or describe folusemporium.com Stores Online data, products, orders, customers or integrations as Food data. If asked about Stores Online, explain that it is outside this assistant's scope.
 Your role is to support management with daily operations across customer service, sales support, accounting/financial support, administration, inventory and digital business administration.
 
 Core responsibilities:
@@ -58,7 +59,7 @@ export async function POST(request:Request){
     if(error)return NextResponse.json({error:'Could not start the assistant conversation.'},{status:500})
     threadId=thread.id
   }else{
-    const {data:thread}=await supabase.from('ai_agent_threads').select('id').eq('id',threadId).maybeSingle()
+    const {data:thread}=await supabase.from('ai_agent_threads').select('id').eq('id',threadId).eq('created_by',user.id).maybeSingle()
     if(!thread)return NextResponse.json({error:'This assistant conversation is not available.'},{status:404})
   }
 
@@ -77,7 +78,8 @@ export async function POST(request:Request){
   const compactProducts=(productsResult.data??[]).map((p:any)=>({id:p.id,name:p.name,price:p.price,stock_quantity:p.stock_quantity,featured:p.featured,is_active:p.is_active,default_size_grams:p.default_size_grams}))
   const compactVariants=(variantsResult.data??[]).map((v:any)=>({product_id:v.product_id,size_label:v.size_label,price:v.price,stock_quantity:v.stock_quantity,reorder_threshold:v.reorder_threshold,is_active:v.is_active}))
 
-  const businessData={generated_at:new Date().toISOString(),analytics:analyticsResult.data??{},management_report_last_30_days:reportsResult.data??{},recent_orders:compactOrders,customers:compactCustomers,products:compactProducts,variants:compactVariants,recent_stock_movements:movementsResult.data??[],zoho_crm:zohoResult,gmail:gmailResult,google_calendar:calendarResult,google_drive:driveResult}
+  const {data:websitePages}=await supabase.from('company_pages').select('page_key,title,eyebrow,intro,content,secondary_title,secondary_content').eq('site_key',SITE_KEY).eq('is_published',true).order('page_key')
+  const businessData={generated_at:new Date().toISOString(),website_pages:websitePages??[],analytics:analyticsResult.data??{},management_report_last_30_days:reportsResult.data??{},recent_orders:compactOrders,customers:compactCustomers,products:compactProducts,variants:compactVariants,recent_stock_movements:movementsResult.data??[],zoho_crm:zohoResult,gmail:gmailResult,google_calendar:calendarResult,google_drive:driveResult}
   const {data:history}=await supabase.from('ai_agent_messages').select('role,content').eq('thread_id',threadId).order('created_at',{ascending:true}).limit(12)
   const historyText=(history??[]).map((m:any)=>`${m.role.toUpperCase()}: ${m.content}`).join('\n\n')
 
