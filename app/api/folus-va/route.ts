@@ -32,14 +32,20 @@ export async function POST(request: Request) {
   if (!message) return NextResponse.json({ error: 'Please say or type a question for Folus VA.' }, { status: 400 })
 
   const catalogue = await createCatalogueClient()
-  const [{ data: productsData }, { data: variantsData }, { data: companyPagesData }] = await Promise.all([
+  const [{ data: productsData }, { data: variantsData }, { data: companyPagesData }, { data: contentPagesData }, { data: homepageSectionsData }] = await Promise.all([
     catalogue.from('products').select('id,name,slug,description,image_url,price,default_size_grams').eq('site_key', SITE_KEY).eq('is_active', true).order('name'),
     catalogue.from('product_variants').select('id,product_id,size_grams,size_label,price,stock_quantity').eq('is_active', true).gt('price', 0).order('size_grams'),
     catalogue.from('company_pages').select('page_key,title,eyebrow,intro,content,secondary_title,secondary_content').eq('site_key', SITE_KEY).eq('is_published', true).order('page_key'),
+    catalogue.from('content_pages').select('title,slug,excerpt,content').eq('is_published', true).order('display_order'),
+    catalogue.from('homepage_sections').select('section_key,section_name,eyebrow,title,content,button_label').eq('site_key', SITE_KEY).eq('is_published', true).order('display_order'),
   ])
   const products = productsData ?? []
   const variants = variantsData ?? []
-  const websitePages = (companyPagesData ?? []).map((page: any) => ({ page: page.page_key, title: page.title, eyebrow: page.eyebrow, intro: page.intro, content: page.content, secondary_title: page.secondary_title, secondary_content: page.secondary_content }))
+  const websitePages = [
+    ...(companyPagesData ?? []).map((page: any) => ({ source: 'company_page', page: page.page_key, title: page.title, eyebrow: page.eyebrow, intro: page.intro, content: page.content, secondary_title: page.secondary_title, secondary_content: page.secondary_content })),
+    ...(contentPagesData ?? []).map((page: any) => ({ source: 'published_page', title: page.title, slug: page.slug, excerpt: page.excerpt, content: page.content })),
+    ...(homepageSectionsData ?? []).map((section: any) => ({ source: 'homepage_section', section: section.section_key, title: section.title, eyebrow: section.eyebrow, content: section.content, button_label: section.button_label }))
+  ]
   const catalogueContext = products.map((product: any) => ({ ...product, variants: variants.filter((variant: any) => variant.product_id === product.id).map((variant: any) => ({ id: variant.id, size: variant.size_label, sizeGrams: variant.size_grams, price: Number(variant.price), stock: Number(variant.stock_quantity) })) }))
   const customerClient = await createClient()
   const { data: authData } = await customerClient.auth.getUser()
