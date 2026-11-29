@@ -89,9 +89,16 @@ async function fetchModule(row: IntegrationRow, module: string, perPage = 50) {
 
 export async function getZohoConnectionStatus() {
   const row = await getConnection()
+  const expiresAt = row?.expires_at ? new Date(row.expires_at).getTime() : 0
+  const tokenIsCurrent = Boolean(expiresAt && Number.isFinite(expiresAt) && expiresAt > Date.now() + 30_000)
+  const connected = Boolean(row?.status === 'active' && row.access_token && tokenIsCurrent)
+  const status = row?.status === 'active' && !tokenIsCurrent
+    ? 'expired'
+    : row?.status || 'disconnected'
+
   return {
-    connected: Boolean(row?.status === 'active' && row.access_token),
-    status: row?.status || 'disconnected',
+    connected,
+    status,
     scope: row?.scope || null,
     expiresAt: row?.expires_at || null,
   }
