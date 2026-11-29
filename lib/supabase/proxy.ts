@@ -5,6 +5,11 @@ const SUPABASE_URL = 'https://boaaiskncrfmaismhqno.supabase.co'
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SQQVr7OX77UswU1WadKsSA_dSV1jeNi'
 
 export async function updateSession(request: NextRequest) {
+  // Search-engine discovery endpoints must remain public and bypass auth redirects.
+  if (request.nextUrl.pathname === '/sitemap.xml' || request.nextUrl.pathname === '/robots.txt') {
+    return NextResponse.next({ request })
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
