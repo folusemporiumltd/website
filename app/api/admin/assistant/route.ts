@@ -66,7 +66,7 @@ export async function POST(request:Request){
   await supabase.from('ai_agent_messages').insert({thread_id:threadId,role:'user',content:message})
 
   const [ordersResult,customersResult,productsResult,variantsResult,analyticsResult,movementsResult,reportsResult,zohoResult,gmailResult,calendarResult,driveResult]=await Promise.all([
-    supabase.rpc('list_admin_orders'),supabase.rpc('list_admin_customer_profiles'),supabase.rpc('list_admin_catalogue_products'),supabase.rpc('list_admin_catalogue_variants'),supabase.rpc('get_admin_sales_analytics'),supabase.rpc('list_admin_stock_movements',{p_limit:20}),supabase.rpc('get_admin_management_reports',{p_from:new Date(Date.now()-30*86400000).toISOString(),p_to:new Date().toISOString()}),
+    supabase.rpc('list_admin_orders'),supabase.rpc('list_admin_customer_crm'),supabase.rpc('list_admin_catalogue_products'),supabase.rpc('list_admin_catalogue_variants'),supabase.rpc('get_admin_sales_analytics'),supabase.rpc('list_admin_stock_movements',{p_limit:20}),supabase.rpc('get_admin_management_reports',{p_from:new Date(Date.now()-30*86400000).toISOString(),p_to:new Date().toISOString()}),
     fetchZohoCrmSnapshot().catch((error:any)=>({connected:false,error:error instanceof Error?error.message:'Zoho CRM unavailable.',leads:[],contacts:[],deals:[],tasks:[]})),
     fetchGmailSnapshot().catch((error:any)=>({connected:false,error:error instanceof Error?error.message:'Gmail unavailable.',accounts:[],total_unread_count:0})),
     fetchGoogleCalendarSnapshot().catch((error:any)=>({connected:false,error:error instanceof Error?error.message:'Google Calendar unavailable.',accounts:[],total_upcoming_events:0})),
@@ -74,7 +74,7 @@ export async function POST(request:Request){
   ])
 
   const compactOrders=(ordersResult.data??[]).slice(0,40).map((o:any)=>({reference:o.payment_reference||o.id,customer:o.customer_name||o.email||'Customer',status:o.status,payment_status:o.payment_status,payment_method:o.payment_method,total:o.total,delivery_zone:o.delivery_zone,created_at:o.created_at,items:Array.isArray(o.items)?o.items.slice(0,8):[]}))
-  const compactCustomers=(customersResult.data??[]).slice(0,60).map((c:any)=>({full_name:c.full_name,email:c.email,role:c.role,total_orders:c.total_orders,paid_orders:c.paid_orders,total_spend:c.total_spend,last_order_at:c.last_order_at}))
+  const compactCustomers=(customersResult.data??[]).slice(0,60).map((c:any)=>({full_name:c.full_name,email:c.email,phone:c.phone,role:c.role,total_orders:c.total_orders,paid_orders:c.paid_orders,delivered_orders:c.delivered_orders,total_spend:c.lifetime_spend,last_order_at:c.last_order_at,customer_type:c.customer_type,last_order_status:c.last_order_status,last_payment_status:c.last_payment_status}))
   const compactProducts=(productsResult.data??[]).map((p:any)=>({id:p.id,name:p.name,price:p.price,stock_quantity:p.stock_quantity,featured:p.featured,is_active:p.is_active,default_size_grams:p.default_size_grams}))
   const compactVariants=(variantsResult.data??[]).map((v:any)=>({product_id:v.product_id,size_label:v.size_label,price:v.price,stock_quantity:v.stock_quantity,reorder_threshold:v.reorder_threshold,is_active:v.is_active}))
 
