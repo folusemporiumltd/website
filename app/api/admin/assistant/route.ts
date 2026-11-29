@@ -78,8 +78,17 @@ export async function POST(request:Request){
   const compactProducts=(productsResult.data??[]).map((p:any)=>({id:p.id,name:p.name,price:p.price,stock_quantity:p.stock_quantity,featured:p.featured,is_active:p.is_active,default_size_grams:p.default_size_grams}))
   const compactVariants=(variantsResult.data??[]).map((v:any)=>({product_id:v.product_id,size_label:v.size_label,price:v.price,stock_quantity:v.stock_quantity,reorder_threshold:v.reorder_threshold,is_active:v.is_active}))
 
-  const {data:websitePages}=await supabase.from('company_pages').select('page_key,title,eyebrow,intro,content,secondary_title,secondary_content').eq('site_key',SITE_KEY).eq('is_published',true).order('page_key')
-  const businessData={generated_at:new Date().toISOString(),website_pages:websitePages??[],analytics:analyticsResult.data??{},management_report_last_30_days:reportsResult.data??{},recent_orders:compactOrders,customers:compactCustomers,products:compactProducts,variants:compactVariants,recent_stock_movements:movementsResult.data??[],zoho_crm:zohoResult,gmail:gmailResult,google_calendar:calendarResult,google_drive:driveResult}
+  const [{data:companyPages},{data:contentPages},{data:homepageSections}]=await Promise.all([
+    supabase.from('company_pages').select('page_key,title,eyebrow,intro,content,secondary_title,secondary_content').eq('site_key',SITE_KEY).eq('is_published',true).order('page_key'),
+    supabase.from('content_pages').select('title,slug,excerpt,content').eq('is_published',true).order('display_order'),
+    supabase.from('homepage_sections').select('section_key,section_name,eyebrow,title,content,button_label').eq('site_key',SITE_KEY).eq('is_published',true).order('display_order')
+  ])
+  const websitePages=[
+    ...(companyPages??[]).map((page:any)=>({source:'company_page',page:page.page_key,title:page.title,eyebrow:page.eyebrow,intro:page.intro,content:page.content,secondary_title:page.secondary_title,secondary_content:page.secondary_content})),
+    ...(contentPages??[]).map((page:any)=>({source:'published_page',title:page.title,slug:page.slug,excerpt:page.excerpt,content:page.content})),
+    ...(homepageSections??[]).map((section:any)=>({source:'homepage_section',section:section.section_key,title:section.title,eyebrow:section.eyebrow,content:section.content,button_label:section.button_label}))
+  ]
+  const businessData={generated_at:new Date().toISOString(),website_pages:websitePages,analytics:analyticsResult.data??{},management_report_last_30_days:reportsResult.data??{},recent_orders:compactOrders,customers:compactCustomers,products:compactProducts,variants:compactVariants,recent_stock_movements:movementsResult.data??[],zoho_crm:zohoResult,gmail:gmailResult,google_calendar:calendarResult,google_drive:driveResult}
   const {data:history}=await supabase.from('ai_agent_messages').select('role,content').eq('thread_id',threadId).order('created_at',{ascending:true}).limit(12)
   const historyText=(history??[]).map((m:any)=>`${m.role.toUpperCase()}: ${m.content}`).join('\n\n')
 
