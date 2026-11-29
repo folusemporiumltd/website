@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://food.folusemporium.com'
+const sitemapBase = siteUrl.endsWith('/') ? siteUrl.slice(0, -1) : siteUrl
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -9,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/admin/', '/account/', '/checkout/', '/api/'],
     },
-    sitemap: `${siteUrl.replace(/\\/$/, '')}/sitemap.xml`,
+    sitemap: `${sitemapBase}/sitemap.xml`,
   }
 }
