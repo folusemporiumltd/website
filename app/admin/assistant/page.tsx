@@ -22,12 +22,15 @@ async function requireAdmin(){
 
 export default async function AIVirtualAssistantPage(){
   const {supabase,user}=await requireAdmin()
+  const {data:foodThreads}=await supabase.from('ai_agent_threads').select('id').eq('created_by',user.id).like('title','[Food] %')
+  const scopedThreadIds=(foodThreads??[]).map((thread:any)=>thread.id)
+  const safeThreadIds=scopedThreadIds.length?scopedThreadIds:['00000000-0000-0000-0000-000000000000']
   const [{count:openTasks},{count:pendingApprovals},{data:activity},{data:latestThread},{data:pendingEmailApprovals},zohoStatus,gmailStatus,calendarStatus,driveStatus]=await Promise.all([
-    supabase.from('ai_agent_tasks').select('*',{count:'exact',head:true}).in('status',['open','in_progress']),
-    supabase.from('ai_agent_approvals').select('*',{count:'exact',head:true}).eq('status','pending'),
-    supabase.from('ai_agent_activity').select('id,summary,created_at').order('created_at',{ascending:false}).limit(8),
+    supabase.from('ai_agent_tasks').select('*',{count:'exact',head:true}).in('thread_id',safeThreadIds).in('status',['open','in_progress']),
+    supabase.from('ai_agent_approvals').select('*',{count:'exact',head:true}).in('thread_id',safeThreadIds).eq('status','pending'),
+    supabase.from('ai_agent_activity').select('id,summary,created_at').in('thread_id',safeThreadIds).order('created_at',{ascending:false}).limit(8),
     supabase.from('ai_agent_threads').select('id,title,updated_at').eq('created_by',user.id).eq('status','open').order('updated_at',{ascending:false}).limit(1).maybeSingle(),
-    supabase.from('ai_agent_approvals').select('id,title,payload,status,created_at').eq('status','pending').eq('action_type','gmail_send').order('created_at',{ascending:false}).limit(20),
+    supabase.from('ai_agent_approvals').select('id,title,payload,status,created_at').in('thread_id',safeThreadIds).eq('status','pending').eq('action_type','gmail_send').order('created_at',{ascending:false}).limit(20),
     getZohoConnectionStatus().catch(()=>({connected:false,status:'error',scope:null,expiresAt:null})),
     getGmailConnectionStatus().catch(()=>({connected:false,status:'error',accounts:[],count:0,canAddMore:true})),
     getGoogleCalendarConnectionStatus().catch(()=>({connected:false,status:'error',accounts:[],count:0,canAddMore:true})),
