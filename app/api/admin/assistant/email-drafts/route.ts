@@ -24,6 +24,9 @@ export async function POST(request:Request){
   const threadId=String(body.threadId||'').trim()||null
   if(!instruction)return NextResponse.json({error:'Describe the email Folus VA should prepare.'},{status:400})
   if(!accountEmail)return NextResponse.json({error:'Choose the Gmail account that should send the email.'},{status:400})
+  if(!threadId)return NextResponse.json({error:'Start a Folus Emporium Food assistant conversation before requesting an email draft.'},{status:400})
+  const {data:thread}=await supabase.from('ai_agent_threads').select('id').eq('id',threadId).eq('created_by',user.id).like('title','[Food] %').maybeSingle()
+  if(!thread)return NextResponse.json({error:'This conversation is not available in Folus Emporium Food.'},{status:404})
 
   const gmail=await fetchGmailSnapshot().catch(()=>({connected:false,accounts:[],total_unread_count:0}))
   const account=(gmail.accounts||[]).find((a:any)=>String(a.email||'').toLowerCase()===accountEmail)
