@@ -21,6 +21,9 @@ export async function POST(request:NextRequest,{params}:{params:Promise<{id:stri
   const {data:approval,error}=await supabase.from('ai_agent_approvals').select('id,thread_id,action_type,title,payload,status').eq('id',id).maybeSingle()
   if(error||!approval)return NextResponse.json({error:'Approval request not found.'},{status:404})
   if(approval.action_type!=='gmail_send')return NextResponse.json({error:'This approval is not a Gmail send request.'},{status:400})
+  if(!approval.thread_id)return NextResponse.json({error:'This approval is not linked to a Folus Emporium Food conversation.'},{status:404})
+  const {data:foodThread}=await supabase.from('ai_agent_threads').select('id').eq('id',approval.thread_id).eq('created_by',user.id).like('title','[Food] %').maybeSingle()
+  if(!foodThread)return NextResponse.json({error:'This approval does not belong to Folus Emporium Food.'},{status:404})
   if(approval.status!=='pending')return NextResponse.json({error:'This approval has already been processed.'},{status:409})
 
   const now=new Date().toISOString()
