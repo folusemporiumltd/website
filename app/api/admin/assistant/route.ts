@@ -56,12 +56,12 @@ export async function POST(request:Request){
   if(message.length>6000)return NextResponse.json({error:'Please shorten this request.'},{status:400})
 
   if(!threadId){
-    const {data:thread,error}=await supabase.from('ai_agent_threads').insert({created_by:user.id,title:message.slice(0,80)}).select('id').single()
+    const {data:thread,error}=await supabase.from('ai_agent_threads').insert({created_by:user.id,title:`[Food] ${message.slice(0,72)}`}).select('id').single()
     if(error)return NextResponse.json({error:'Could not start the assistant conversation.'},{status:500})
     threadId=thread.id
   }else{
-    const {data:thread}=await supabase.from('ai_agent_threads').select('id').eq('id',threadId).eq('created_by',user.id).maybeSingle()
-    if(!thread)return NextResponse.json({error:'This assistant conversation is not available.'},{status:404})
+    const {data:thread}=await supabase.from('ai_agent_threads').select('id,title').eq('id',threadId).eq('created_by',user.id).maybeSingle()
+    if(!thread||!String(thread.title||'').startsWith('[Food] '))return NextResponse.json({error:'This assistant conversation is not available in Folus Emporium Food.'},{status:404})
   }
 
   await supabase.from('ai_agent_messages').insert({thread_id:threadId,role:'user',content:message})
