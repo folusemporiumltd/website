@@ -24,3 +24,7 @@
 
 /* Automatic featured collection carousel: three products shown on desktop, then advances. */
 .auto-slide-products{grid-auto-columns:calc((100% - 36px) / 3);scroll-snap-type:x mandatory;overflow-x:auto}.auto-slide-products .product-card{scroll-snap-align:start}@media(max-width:900px){.auto-slide-products{grid-auto-columns:calc((100% - 18px) / 2)}}@media(max-width:560px){.auto-slide-products{grid-auto-columns:88%}}
+
+/* Keep configured social icons visible and in a stable header row */
+.utility-inner{min-width:0}.utility-inner>span{flex:1;min-width:0}.utility-right{flex-shrink:0;gap:10px;flex-wrap:nowrap}.social-link{flex:0 0 24px;width:24px;height:24px}.social-link svg{width:15px;height:15px}.footer-socials a svg{display:block;width:20px;height:20px}
+@media(max-width:760px){.utility-inner{justify-content:space-between;gap:8px;flex-wrap:wrap}.utility-inner>span{flex:1 1 100%;text-align:center}.utility-right{display:flex;justify-content:center;flex:1 1 100%;flex-wrap:wrap;gap:8px}.social-link{width:24px;height:24px;flex-basis:24px}}
