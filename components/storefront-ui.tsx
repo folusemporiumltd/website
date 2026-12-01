@@ -40,7 +40,7 @@ export function StorefrontHeader({ config, categories }: { config: Config; categ
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('')
   const search = (event: FormEvent) => { event.preventDefault(); const params = new URLSearchParams(); if (query.trim()) params.set('search', query.trim()); if (category) params.set('category', category); window.location.assign('/shop' + (params.size ? '?' + params.toString() : '')) }
-  const social = ['facebook','tiktok','whatsapp','instagram'].map(name=>[name,config.social?.[name]??''] as const).filter(([,url])=>Boolean(url))
+  const social = ['facebook','instagram','tiktok','youtube','linkedin','whatsapp'].map(name=>[name,config.social?.[name]??''] as const).filter(([,url])=>Boolean(url))
   return <header className="storefront-header">
     <div className="utility-bar"><div className="container utility-inner"><span>{config.announcement}</span><div className="utility-right">{(config.utilityLinks??[]).map(([label,href])=><Link href={href} key={label}>{label}</Link>)}{social.map(([name,url])=><a className="social-link" href={url} target="_blank" rel="noreferrer" key={name} aria-label={name}><SocialIcon name={name}/></a>)}</div></div></div>
     <div className="header-main"><div className="container header-main-inner">
