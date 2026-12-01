@@ -3,6 +3,7 @@ import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import AdminProductImageUploader from '@/components/admin-product-image-uploader'
 import AdminBreadcrumbs from '@/components/admin-breadcrumbs'
+import { SITE_KEY } from '@/lib/site'
 
 async function requireAdmin() {
   const supabase = await createClient()
@@ -49,7 +50,7 @@ async function updateVariant(formData: FormData) {
 async function updateStorefrontContent(formData: FormData) {
   'use server'
   const { supabase } = await requireAdmin()
-  const { data: row } = await supabase.from('storefront_content').select('config').eq('id', true).maybeSingle()
+  const { data: row } = await supabase.from('site_storefront_content').select('config').eq('site_key', SITE_KEY).maybeSingle()
   const existing = row?.config && typeof row.config === 'object' && !Array.isArray(row.config) ? row.config as Record<string, unknown> : {}
   const existingSocial = existing.social && typeof existing.social === 'object' && !Array.isArray(existing.social) ? existing.social as Record<string, unknown> : {}
 
@@ -68,8 +69,10 @@ async function updateStorefrontContent(formData: FormData) {
       whatsapp: String(formData.get('whatsapp') || '').trim(),
     },
   }
-  await supabase.from('storefront_content').update({ config, updated_at: new Date().toISOString() }).eq('id', true)
-  revalidatePath('/'); revalidatePath('/admin')
+  const { data: saved, error: saveError } = await supabase.from('site_storefront_content').upsert({ site_key: SITE_KEY, config, updated_at: new Date().toISOString() }, { onConflict: 'site_key' }).select('site_key').maybeSingle()
+  if (saveError || !saved) redirect('/admin/storefront?error=save')
+  revalidatePath('/'); revalidatePath('/shop'); revalidatePath('/admin'); revalidatePath('/admin/storefront')
+  redirect('/admin/storefront?saved=1')
 }
 
 async function updateOrder(formData: FormData) {
