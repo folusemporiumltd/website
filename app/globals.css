@@ -29,6 +29,11 @@
 .utility-inner{min-width:0}.utility-inner>span{flex:1;min-width:0}.utility-right{flex-shrink:0;gap:10px;flex-wrap:nowrap}.social-link{flex:0 0 24px;width:24px;height:24px}.social-link svg{width:15px;height:15px}.footer-socials a svg{display:block;width:20px;height:20px}
 @media(max-width:760px){.utility-inner{justify-content:space-between;gap:8px;flex-wrap:wrap}.utility-inner>span{flex:1 1 100%;text-align:center}.utility-right{display:flex;justify-content:center;flex:1 1 100%;flex-wrap:wrap;gap:8px}.social-link{width:24px;height:24px;flex-basis:24px}}
 
-/* Footer social icons: retain the original row layout and show all configured platform marks. */
-.global-storefront-footer .footer-socials .footer-social-icon{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.5);border-radius:50%;color:#fff;font-weight:800;font-size:13px;line-height:1;}
-.global-storefront-footer .footer-socials a svg,.global-storefront-footer .footer-socials .footer-social-icon svg{display:block;width:16px;height:16px;}
+
+
+/* Keep the established footer columns and display only a centered social icon row. */
+.global-storefront-footer .footer-social-row{justify-content:center;}
+.global-storefront-footer .footer-socials{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:0;}
+.global-storefront-footer .footer-socials a,.global-storefront-footer .footer-socials .footer-social-icon{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border:1px solid rgba(255,255,255,.55);border-radius:50%;color:#fff;font-weight:800;font-size:14px;line-height:1;}
+.global-storefront-footer .footer-socials svg{display:block;width:17px;height:17px;}
+@media(max-width:620px){.global-storefront-footer .footer-social-row{flex-direction:row;align-items:center;justify-content:center;}}
