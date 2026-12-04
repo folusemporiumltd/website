@@ -81,3 +81,10 @@
  .global-storefront-footer .footer-payment-logos img:last-child{width:96px;height:26px;}
  .global-storefront-footer .footer-newsletter-row{padding:24px 0;}
 }
+
+
+/* Consistent compact white brand lockup in both storefront footers */
+.global-storefront-footer .footer-brand-lockup{display:flex;align-items:center;gap:10px;min-width:0;}
+.global-storefront-footer .footer-brand-lockup img{display:block;width:40px;height:40px;flex:0 0 40px;object-fit:contain;filter:brightness(0) invert(1);}
+.global-storefront-footer .footer-brand-lockup strong{color:#fff;font-family:Georgia,serif;font-size:16px;letter-spacing:.045em;white-space:nowrap;}
+@media(max-width:620px){.global-storefront-footer .footer-brand-lockup img{width:34px;height:34px;flex-basis:34px;}.global-storefront-footer .footer-brand-lockup strong{font-size:14px;}}
