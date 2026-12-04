@@ -42,3 +42,13 @@
 .global-storefront-footer .footer-social-row{flex-direction:column;align-items:center;justify-content:center;gap:12px;}
 .global-storefront-footer .footer-social-heading{display:block;margin:0;color:#e2ad46;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.35;text-align:center;}
 .global-storefront-footer .footer-socials{margin:0;}
+
+
+/* Keep the payment marks beside the footer social links on desktop and mobile. */
+.global-storefront-footer .footer-social-content{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:18px;max-width:100%;}
+.global-storefront-footer .footer-socials{margin:0;}
+.global-storefront-footer .footer-payment-logos{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:12px;padding:8px 10px;background:#fffdf9;border:1px solid #e2ad46;border-radius:8px;box-sizing:border-box;max-width:100%;}
+.global-storefront-footer .footer-payment-logos img{display:block;object-fit:contain;mix-blend-mode:multiply;max-width:100%;height:auto;}
+.global-storefront-footer .footer-payment-logos img:first-child{width:104px;height:26px;}
+.global-storefront-footer .footer-payment-logos img:last-child{width:112px;height:30px;}
+@media(max-width:620px){.global-storefront-footer .footer-social-content{gap:14px;}.global-storefront-footer .footer-payment-logos{gap:8px;padding:7px 8px;}.global-storefront-footer .footer-payment-logos img:first-child{width:88px;height:23px;}.global-storefront-footer .footer-payment-logos img:last-child{width:96px;height:26px;}}
