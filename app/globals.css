@@ -37,3 +37,8 @@
 .global-storefront-footer .footer-socials a,.global-storefront-footer .footer-socials .footer-social-icon{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border:1px solid rgba(255,255,255,.55);border-radius:50%;color:#fff;font-weight:800;font-size:14px;line-height:1;}
 .global-storefront-footer .footer-socials svg{display:block;width:17px;height:17px;}
 @media(max-width:620px){.global-storefront-footer .footer-social-row{flex-direction:row;align-items:center;justify-content:center;}}
+
+/* Brand-specific heading above the centered footer social icons. */
+.global-storefront-footer .footer-social-row{flex-direction:column;align-items:center;justify-content:center;gap:12px;}
+.global-storefront-footer .footer-social-heading{display:block;margin:0;color:#e2ad46;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.35;text-align:center;}
+.global-storefront-footer .footer-socials{margin:0;}
